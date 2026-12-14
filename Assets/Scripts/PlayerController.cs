@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public float speed =20f;
+    public float speed = 20f;
     public float turnSpeed = 15f;
 
     public InputAction MoveAction;
@@ -14,16 +14,12 @@ public class PlayerController : MonoBehaviour
         MoveAction.Enable();
     }
 
-    void Start()
-    {
-      
-    }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         movmentInputVector = MoveAction.ReadValue<Vector2>();
-        transform.Translate(Vector3.forward*Time.deltaTime*speed      *movmentInputVector.y);
-        transform.Rotate(Vector3.up, Time.deltaTime*turnSpeed * movmentInputVector.x);
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * movmentInputVector.y);
+        transform.Rotate(Vector3.up, Time.deltaTime * turnSpeed * movmentInputVector.x);
     }
 }
